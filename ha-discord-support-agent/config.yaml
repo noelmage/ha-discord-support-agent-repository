@@ -1,0 +1,44 @@
+name: "Home Assistant Discord Support Agent"
+description: "Private Discord incident alerts and approval workflow for Home Assistant"
+version: "0.3.1"
+slug: "ha_discord_support_agent_v3"
+init: false
+startup: application
+boot: auto
+homeassistant_api: true
+arch:
+  - aarch64
+  - amd64
+options:
+  discord_token: null
+  discord_guild_id: null
+  alert_channel_id: null
+  audit_channel_id: null
+  allowed_user_ids: []
+  ignored_entity_patterns: []
+  actionable_entity_patterns: []
+  ignore_suggestion_occurrences: 3
+  ignore_suggestion_window_days: 7
+  managed_update_entity_ids:
+    - "update.home_assistant_core_update"
+  approval_ttl_seconds: 900
+  monitor_interval_seconds: 60
+  unavailable_grace_seconds: 600
+schema:
+  discord_token: password
+  discord_guild_id: str
+  alert_channel_id: str
+  audit_channel_id: str
+  allowed_user_ids:
+    - str
+  ignored_entity_patterns:
+    - str
+  actionable_entity_patterns:
+    - str
+  ignore_suggestion_occurrences: "int(2,100)"
+  ignore_suggestion_window_days: "int(1,365)"
+  managed_update_entity_ids:
+    - str
+  approval_ttl_seconds: "int(60,86400)"
+  monitor_interval_seconds: "int(30,3600)"
+  unavailable_grace_seconds: "int(60,86400)"
